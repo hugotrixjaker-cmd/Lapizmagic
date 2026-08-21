@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071014">
+  <title>LapizIA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071014;
+      --panel: #101b20;
+      --panel-2: #14242b;
+      --text: #edf7f7;
+      --muted: #8fa6a8;
+      --line: #264044;
+      --cyan: #35d8e7;
+      --green: #50d890;
+      --red: #ff5f75;
+      --amber: #f5c15c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(53, 216, 231, 0.08), transparent 280px),
+        var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      letter-spacing: 0;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px clamp(14px, 4vw, 32px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(7, 16, 20, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .connection {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    main {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      padding: 22px clamp(14px, 4vw, 32px) 34px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 18px;
+    }
+
+    section {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .result-panel {
+      display: grid;
+      place-items: center;
+      min-height: 300px;
+      background: radial-gradient(circle at center, rgba(53, 216, 231, 0.18), transparent 56%), var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    #answer {
+      font-size: clamp(140px, 32vw, 240px);
+      font-weight: 800;
+      line-height: 0.8;
+      color: var(--cyan);
+      text-shadow: 0 0 28px rgba(53, 216, 231, 0.35);
+    }
+
+    .status {
+      min-height: 54px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--muted);
+      line-height: 1.35;
+      font-size: 14px;
+    }
+
+    .controls,
+    .settings {
+      display: grid;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 10px 12px;
+      font: inherit;
+    }
+
+    button {
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: var(--cyan);
+      color: #001014;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--cyan);
+      border-color: var(--line);
+    }
+
+    button.warn {
+      background: transparent;
+      color: var(--amber);
+      border-color: var(--line);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.48;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .row button {
+      min-height: 40px;
+      font-size: 16px;
+    }
+
+    .meter {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    progress {
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 999px;
+      background: var(--panel-2);
+    }
+
+    progress::-webkit-progress-bar {
+      background: var(--panel-2);
+    }
+
+    progress::-webkit-progress-value {
+      background: var(--green);
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    @media (max-width: 780px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .connection {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icon-192.png" alt="">
+      <h1>LapizIA</h1>
+    </div>
+    <div class="connection" id="connectionState">Sin conectar</div>
+  </header>
+
+  <main>
+    <div class="stack">
+      <div class="result-panel" aria-live="polite">
+        <div id="answer">?</div>
+      </div>
+
+      <div class="status" id="status">
+        Abre esta pagina desde Chrome/Edge en Android, pega tu API key y toca conectar.
+      </div>
+
+      <section class="controls">
+        <button id="connectBtn" type="button">CONECTAR LAPIZ</button>
+        <button id="disconnectBtn" class="secondary" type="button" disabled>Desconectar</button>
+        <div class="meter">
+          <progress id="progress" value="0" max="1"></progress>
+          <span id="progressText">Esperando imagen</span>
+        </div>
+      </section>
+    </div>
+
+    <aside class="stack">
+      <section class="settings">
+        <label>
+          OpenAI API key
+          <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+        </label>
+        <label>
+          Modelo
+          <select id="model">
+            <option value="gpt-5-mini" selected>gpt-5-mini</option>
+            <option value="gpt-5-nano">gpt-5-nano</option>
+            <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+            <option value="gpt-4o-mini">gpt-4o-mini</option>
+          </select>
+        </label>
+        <label>
+          Endpoint
+          <input id="endpoint" type="url" value="https://api.openai.com/v1/chat/completions">
+        </label>
+        <p class="small">La clave no se incluye en GitHub. Se guarda solo en este navegador si activas recordar.</p>
+        <label>
+          <input id="rememberKey" type="checkbox">
+          Recordar API key en este dispositivo
+        </label>
+      </section>
+
+      <section class="settings">
+        <p class="small">Prueba OLED sin gastar API:</p>
+        <div class="row">
+          <button class="secondary test-answer" data-answer="A" type="button">A</button>
+          <button class="secondary test-answer" data-answer="B" type="button">B</button>
+          <button class="secondary test-answer" data-answer="C" type="button">C</button>
+          <button class="secondary test-answer" data-answer="D" type="button">D</button>
+        </div>
+        <button id="clearKeyBtn" class="warn" type="button">Borrar clave guardada</button>
+      </section>
+    </aside>
+  </main>
+
+  <script src="sw.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
